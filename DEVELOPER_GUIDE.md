@@ -9,7 +9,7 @@ To ensure consistency and avoid dependency issues, follow these steps exactly:
 ### Step 1: Clone and Enter
 
 ```bash
-git clone <YOUR_REPO_URL>
+git clone https://github.com/KrasKamil/naive_bayes_project.git
 cd naive_bayes_project
 ```
 
