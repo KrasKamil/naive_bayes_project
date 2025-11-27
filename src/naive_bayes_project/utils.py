@@ -37,6 +37,21 @@ def load_dataset(dataset_name: str = 'iris', test_size: float = 0.2, random_stat
     return X_train, X_test, y_train, y_test
 
 def evaluate_model(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
+    """
+    Evaluate the classification model performance.
+
+    Parameters
+    ----------
+    y_true : np.ndarray
+        True labels.
+    y_pred : np.ndarray
+        Predicted labels.
+
+    Returns
+    -------
+    dict
+        Dictionary with accuracy, number of correct predictions, and total samples.
+    """
     # Calculate evaluation metrics
     accuracy = np.mean(y_true == y_pred)
     return {
