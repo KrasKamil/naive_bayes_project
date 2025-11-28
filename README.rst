@@ -34,10 +34,19 @@ naive_bayes_project
 ===================
 
 
-    Add a short description here!
+    This project implements a simple Gaussian Naive Bayes classifier from scratch using NumPy.
 
 
-A longer description of your project goes here...
+The project structure follows PyScaffold conventions, with the core implementation inside `src/naive_bayes_project/`.
+
+## Features
+- Custom Gaussian Naive Bayes implementation (`MyNaiveBayes`)
+- Utility functions for loading standard datasets (`iris`, `breast_cancer`)
+- Evaluation helpers
+- Scripts for experiments and model comparison
+
+## Installation
+Create and activate a virtual environment, then install dependencies:
 
 
 .. _pyscaffold-notes:
