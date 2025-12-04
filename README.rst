@@ -1,58 +1,103 @@
-.. These are examples of badges you might want to add to your README:
-   please update the URLs accordingly
+====================================
+Naive Bayes Classifier Project
+====================================
 
-    .. image:: https://api.cirrus-ci.com/github/<USER>/naive_bayes_project.svg?branch=main
-        :alt: Built Status
-        :target: https://cirrus-ci.com/github/<USER>/naive_bayes_project
-    .. image:: https://readthedocs.org/projects/naive_bayes_project/badge/?version=latest
-        :alt: ReadTheDocs
-        :target: https://naive_bayes_project.readthedocs.io/en/stable/
-    .. image:: https://img.shields.io/coveralls/github/<USER>/naive_bayes_project/main.svg
-        :alt: Coveralls
-        :target: https://coveralls.io/r/<USER>/naive_bayes_project
-    .. image:: https://img.shields.io/pypi/v/naive_bayes_project.svg
-        :alt: PyPI-Server
-        :target: https://pypi.org/project/naive_bayes_project/
-    .. image:: https://img.shields.io/conda/vn/conda-forge/naive_bayes_project.svg
-        :alt: Conda-Forge
-        :target: https://anaconda.org/conda-forge/naive_bayes_project
-    .. image:: https://pepy.tech/badge/naive_bayes_project/month
-        :alt: Monthly Downloads
-        :target: https://pepy.tech/project/naive_bayes_project
-    .. image:: https://img.shields.io/twitter/url/http/shields.io.svg?style=social&label=Twitter
-        :alt: Twitter
-        :target: https://twitter.com/naive_bayes_project
+.. image:: https://img.shields.io/badge/python-3.8+-blue.svg
+   :target: https://www.python.org/downloads/
+   :alt: Python Version
 
-.. image:: https://img.shields.io/badge/-PyScaffold-005CA0?logo=pyscaffold
-    :alt: Project generated with PyScaffold
-    :target: https://pyscaffold.org/
+.. image:: https://img.shields.io/badge/status-active-green.svg
+   :alt: Project Status
 
-|
+**A highly optimized, pure NumPy implementation of the Gaussian Naive Bayes classifier.**
 
-===================
-naive_bayes_project
-===================
+This project implements the Gaussian Naive Bayes algorithm from scratch, strictly following the mathematical principles of probability density functions. It provides a Scikit-Learn compatible API but is optimized for speed on smaller datasets by removing the heavy overhead associated with larger frameworks.
 
+Features
+========
 
-    This project implements a simple Gaussian Naive Bayes classifier from scratch using NumPy.
+* **Pure NumPy:** No heavy dependencies, lightweight and understandable code base.
+* **Scikit-Learn Compatibility:** Implements standard ``.fit()`` and ``.predict()`` methods.
+* **High Performance:** Significantly faster than ``sklearn.naive_bayes.GaussianNB`` on small datasets due to lower overhead.
+* **Fully Documented:** Comprehensive API documentation generated with Sphinx.
 
+Installation
+============
 
-The project structure follows PyScaffold conventions, with the core implementation inside `src/naive_bayes_project/`.
+You can install the required dependencies using pip:
 
-## Features
-- Custom Gaussian Naive Bayes implementation (`MyNaiveBayes`)
-- Utility functions for loading standard datasets (`iris`, `breast_cancer`)
-- Evaluation helpers
-- Scripts for experiments and model comparison
+.. code-block:: bash
 
-## Installation
-Create and activate a virtual environment, then install dependencies:
+    pip install -r requirements.txt
 
+To install the package in editable mode (for developers):
 
-.. _pyscaffold-notes:
+.. code-block:: bash
 
-Note
-====
+    pip install -e .
 
-This project has been set up using PyScaffold 4.6. For details and usage
-information on PyScaffold see https://pyscaffold.org/.
+Quick Start
+===========
+
+Here is a simple example of how to use the classifier with the Iris dataset:
+
+.. code-block:: python
+
+    from sklearn.datasets import load_iris
+    from sklearn.model_selection import train_test_split
+    from naive_bayes_project.classifier import MyNaiveBayes
+
+    # 1. Load data
+    X, y = load_iris(return_X_y=True)
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+    # 2. Initialize and Train
+    model = MyNaiveBayes()
+    model.fit(X_train, y_train)
+
+    # 3. Predict
+    predictions = model.predict(X_test)
+    print(f"Predictions: {predictions}")
+
+Performance
+===========
+
+We benchmarked our implementation against Scikit-Learn's ``GaussianNB``. The results show that our implementation is **identical in accuracy** but significantly faster for small datasets due to reduced validation overhead.
+
+**Benchmark Results (Avg over 100 runs):**
+
++-----------------+------------+-------------------+-----------------------+
+| Dataset         | Accuracy   | MyNaiveBayes Time | Speedup vs Sklearn    |
++=================+============+===================+=======================+
+| Iris            | 100%       | 0.000356s         | **~7.6x Faster**      |
++-----------------+------------+-------------------+-----------------------+
+| Breast Cancer   | 96.5%      | 0.000715s         | **~2.2x Faster**      |
++-----------------+------------+-------------------+-----------------------+
+
+*Note: Benchmarks run on a local development machine using `compare_sklearn.py`. See documentation for details.*
+
+Documentation
+=============
+
+To build the project documentation locally:
+
+.. code-block:: bash
+
+    tox -e docs
+
+The HTML documentation will be available in ``docs/_build/html/index.html``.
+
+Authors
+=======
+
+This project is developed and maintained by:
+
+* **KrasKamil** - *Project Lead & Implementation*
+* **Igor** - *Core Developer*
+
+See ``AUTHORS.rst`` for the full list of contributors.
+
+License
+=======
+
+This project is licensed under the MIT License - see the ``LICENSE.txt`` file for details.
