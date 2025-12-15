@@ -2,8 +2,8 @@ import time
 import numpy as np
 import pandas as pd
 from sklearn.naive_bayes import GaussianNB
-from src.naive_bayes_project.classifier import MyNaiveBayes
-from src.naive_bayes_project.utils import load_dataset, evaluate_model
+from naive_bayes_project.classifier import MyNaiveBayes
+from naive_bayes_project.utils import load_dataset, evaluate_model
 
 def run_comparison(dataset_name):
     print(f"\n--- Dataset Analysis: {dataset_name} ---")

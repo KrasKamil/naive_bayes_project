@@ -1,5 +1,5 @@
-from src.naive_bayes_project.classifier import MyNaiveBayes
-from src.naive_bayes_project.utils import load_dataset, evaluate_model
+from naive_bayes_project.classifier import MyNaiveBayes
+from naive_bayes_project.utils import load_dataset, evaluate_model
 
 # Load data
 X_train, X_test, y_train, y_test = load_dataset('iris')
