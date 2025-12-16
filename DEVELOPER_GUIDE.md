@@ -43,7 +43,6 @@ To score full points for "Repository Hygiene", we follow a strict branching mode
 
 **NEVER push directly to main.**
 
-- **Pick an Issue:** Check the [podejrzany link usunięto].
 - **Create a Branch:** Name it according to the feature.
 
 ```bash
